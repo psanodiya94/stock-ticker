@@ -9,6 +9,8 @@ StockApiClient::StockApiClient(QObject* parent)
     : QObject(parent) {
     connect(&m_networkManager, &QNetworkAccessManager::finished,
             this, &StockApiClient::onReplyFinished);
+    // Connected once here: startUpdates() can be called many times.
+    connect(&m_updateTimer, &QTimer::timeout, this, &StockApiClient::onTimeout);
 }
 
 StockApiClient::~StockApiClient() = default;
@@ -27,7 +29,6 @@ void StockApiClient::setWatchlist(const Watchlist& watchlist) {
 
 void StockApiClient::startUpdates(int intervalMs) {
     m_updateTimer.setInterval(intervalMs);
-    connect(&m_updateTimer, &QTimer::timeout, this, &StockApiClient::onTimeout);
     m_updateTimer.start();
     // Immediately fetch first set of data
     onTimeout();

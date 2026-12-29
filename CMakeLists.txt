@@ -17,6 +17,8 @@ set(CMAKE_AUTORCC ON)
 
 # Source Files
 file(GLOB_RECURSE SRC_SOURCES "src/*.cpp")
+# main() belongs only in the app: in the library it would replace the tests' main().
+list(REMOVE_ITEM SRC_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/src/StockTickerMain.cpp")
 file(GLOB_RECURSE INC_HEADERS "include/*.h")
 set(SOURCES ${SRC_SOURCES} ${INC_HEADERS})
 

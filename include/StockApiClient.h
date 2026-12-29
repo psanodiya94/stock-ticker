@@ -38,7 +38,9 @@ public:
      */
     virtual void setWatchlist(const Watchlist& watchlist);
     /**
-     * @brief Starts periodic updates for the watchlist.
+     * @brief Fetches the watchlist now, then repeats at the given interval.
+     *
+     * Calling it again restarts the interval.
      * @param intervalMs Update interval in milliseconds (default 5000).
      */
     virtual void startUpdates(int intervalMs = 5000);

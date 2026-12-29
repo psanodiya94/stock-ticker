@@ -93,7 +93,7 @@ void StockTickerWidget::updateDisplay() {
 }
 
 void StockTickerWidget::refreshData() {
-    m_apiClient.startUpdates(0); // Immediate update
+    m_apiClient.startUpdates(); // Fetches now, then continues at the normal interval
     m_statusBar->showMessage("Refreshing...");
 }
 
