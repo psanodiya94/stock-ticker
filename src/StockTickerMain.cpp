@@ -5,6 +5,13 @@
 #include <QJsonArray>
 #include <cstdlib>
 
+/**
+ * @brief Reads stock symbols from a JSON array of strings.
+ *
+ * If the file cannot be opened, tries the path in STOCK_TICKER_WATCHLIST_PATH.
+ * @param filename Path to the JSON file.
+ * @return The symbols, or an empty list if neither file can be read.
+ */
 Watchlist loadWatchlist(const QString& filename) {
     Watchlist watchlist;
     QFile file(filename);
